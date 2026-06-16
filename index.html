@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNAPSE // Interactive AI Concept Explainer</title>
+    <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient glowing backgrounds -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SYNAPSE</span>
+            </div>
+            <p class="tagline">Explore and master complex Artificial Intelligence concepts step-by-step.</p>
+        </header>
+
+        <!-- Main Dashboard Card -->
+        <main class="glass-panel main-panel">
+            <!-- Difficulty Selector & Generation Controls -->
+            <section class="controls-section">
+                <h2 class="section-title">Configure Generation</h2>
+                <div class="difficulty-group">
+                    <label class="input-label">Select Difficulty Level</label>
+                    <div class="segmented-control">
+                        <input type="radio" name="difficulty" id="diff-beginner" value="beginner" checked>
+                        <label for="diff-beginner" class="segment-label">
+                            <span class="dot dot-beg"></span> Beginner
+                        </label>
+
+                        <input type="radio" name="difficulty" id="diff-intermediate" value="intermediate">
+                        <label for="diff-intermediate" class="segment-label">
+                            <span class="dot dot-int"></span> Intermediate
+                        </label>
+
+                        <input type="radio" name="difficulty" id="diff-advanced" value="advanced">
+                        <label for="diff-advanced" class="segment-label">
+                            <span class="dot dot-adv"></span> Advanced
+                        </label>
+                        <div class="selector-highlight"></div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="btn btn-primary btn-glow">
+                    <span>Generate AI Concept</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </section>
+
+            <!-- Loading Spinner / Scanner (Hidden by default) -->
+            <section id="scanner-loader" class="loader-container hidden">
+                <div class="scanner-box">
+                    <div class="scanner-grid"></div>
+                    <div class="scanner-line"></div>
+                </div>
+                <p class="loader-text">Analyzing neural database...</p>
+            </section>
+
+            <!-- Concept Presentation Panel (Hidden by default) -->
+            <section id="concept-display" class="concept-section hidden">
+                <div class="concept-header">
+                    <span id="difficulty-badge" class="badge">Beginner</span>
+                    <h1 id="concept-title" class="concept-title">Neural Networks</h1>
+                </div>
+                
+                <div class="concept-body">
+                    <div class="info-card">
+                        <h3 class="card-subtitle">Technical Overview</h3>
+                        <p id="concept-explanation" class="text-content">
+                            A type of machine learning inspired by the structure and function of the human brain. It consists of layers of interconnected nodes (neurons) that process information.
+                        </p>
+                    </div>
+
+                    <div class="examples-card">
+                        <h3 class="card-subtitle">Real-World Applications</h3>
+                        <ul id="concept-examples" class="examples-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz Section -->
+                <div class="quiz-container">
+                    <h3 class="quiz-title">Test Your Understanding</h3>
+                    <p class="quiz-subtitle">Answer the questions below to verify your knowledge.</p>
+                    
+                    <div id="quiz-questions" class="questions-list">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button id="verify-quiz-btn" class="btn btn-secondary">
+                            Verify Answers
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fallback Simple Explanation Panel (Hidden by default) -->
+            <section id="simple-explanation-panel" class="simple-expl-section hidden">
+                <div class="simple-banner">
+                    <span class="banner-icon">💡</span>
+                    <div class="banner-text">
+                        <h4>Let's look at this from a simpler angle</h4>
+                        <p>No worries! AI can be tricky. Let's break it down using a simpler analogy before testing again.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel simple-info-card">
+                    <h3 class="card-subtitle">Analogy Explanation</h3>
+                    <p id="simple-explanation-text" class="text-content">
+                        <!-- Populated dynamically -->
+                    </p>
+                </div>
+
+                <!-- Simpler Retry Quiz Container -->
+                <div class="retry-quiz-container">
+                    <h3 class="quiz-title">Let's try one more question</h3>
+                    <div id="retry-question-box" class="question-item">
+                        <!-- Populated dynamically -->
+                    </div>
+                    <div class="quiz-actions">
+                        <button id="verify-retry-btn" class="btn btn-secondary">
+                            Verify Answer
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Overlay (Hidden by default) -->
+            <section id="success-panel" class="success-section hidden">
+                <div class="congrats-card">
+                    <div class="confetti-icon">🏆</div>
+                    <h2 class="congrats-title">Fantastic Job!</h2>
+                    <p class="congrats-text">You have successfully mastered this concept. All answers are 100% correct!</p>
+                    <div class="congrats-actions">
+                        <button id="next-concept-btn" class="btn btn-primary">
+                            Learn Another Concept
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>SYNAPSE Engine &copy; 2026. Made with care for AI Learners.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
